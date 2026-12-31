@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080e16" />
+    <title>Couch Drum Kit</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="headphones" viewBox="0 0 24 24">
+        <path d="M3 15v-3a9 9 0 0118 0v3M3 15q0-2 2-2h2v8H5q-2 0-2-2ZM21 15q0-2-2-2h-2v8h2q2 0 2-2Z" />
+      </symbol>
+      <symbol id="camera" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="14" height="14" rx="3" />
+        <path d="M16 10l6-4v12l-6-4" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 1v6m0 10v6M1 12h6m10 0h6" />
+        <circle cx="12" cy="12" r="1" />
+      </symbol>
+      <symbol id="signal" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 4-9h5" /></symbol>
+      <symbol id="chart" viewBox="0 0 24 24"><path d="M5 19v-7m7 7V4m7 15V9" stroke-width="3" /></symbol>
+      <symbol id="tune" viewBox="0 0 24 24">
+        <path d="M2 7h9m5 0h6M2 17h4m5 0h11" />
+        <circle cx="13.5" cy="7" r="2.5" />
+        <circle cx="8.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M10 2h4m-2 11 3-4" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <img src="logo.svg" alt="" />
+        <h1>COUCH DRUM KIT</h1>
+        <b>METAL</b>
+      </div>
+      <div class="actions">
+        <span class="phones"
+          ><svg><use href="#headphones" /></svg>Headphones recommended</span
+        >
+        <button id="live">
+          <svg><use href="#camera" /></svg>Start live
+        </button>
+        <button id="demo" class="accent">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="stroke: none">
+            <path d="M5 3Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 21Z" /></svg
+          >Run demo
+        </button>
+        <button id="stop" hidden><i></i>Stop</button>
+      </div>
+    </header>
+    <div id="alert" role="alert" hidden></div>
+    <main>
+      <div class="views">
+        <section class="view">
+          <canvas id="cameraView" width="1600" height="704" aria-label="Performance camera"></canvas>
+          <div class="badge"><strong>01</strong>Performance</div>
+          <span id="source" class="badge">Preview</span>
+        </section>
+        <section class="view" id="mapView">
+          <canvas id="map" width="1600" height="704" aria-label="Hit map and polygon editor"></canvas>
+          <div class="badge"><strong>02</strong>Hit map</div>
+          <button id="edit">
+            <svg><use href="#cross" /></svg>Calibrate
+          </button>
+        </section>
+        <div id="editor" hidden>
+          <div>
+            <select id="zone" aria-label="Edit zone"></select
+            ><label
+              >Sound
+              <select id="voice"></select
+            ></label>
+            <button id="draw">Redraw</button><button id="undo" hidden>Undo</button
+            ><button id="finish" hidden>Finish</button><button id="reset">Reset all</button
+            ><button id="cancel">Cancel</button><button id="save" class="accent">Save</button>
+          </div>
+          <p id="guide" role="status"></p>
+        </div>
+      </div>
+      <section class="panel">
+        <div class="metrics">
+          <div>
+            <h2>Hits</h2>
+            <output id="hits">000</output><small id="total"></small>
+          </div>
+          <div>
+            <h2>Elapsed</h2>
+            <output id="time">00:00<span>.00</span></output>
+          </div>
+        </div>
+        <div class="progress"><div id="progress"></div></div>
+        <canvas width="1000" height="242" id="wave" aria-label="Two second hit timeline"></canvas>
+        <div class="axis">
+          <span>−1.0 s</span><span>−0.5</span><strong>NOW</strong><span>+0.5</span><span>+1.0 s</span>
+        </div>
+        <div class="row titles">
+          <h2>Instrument</h2>
+          <h2>Hit history</h2>
+          <h2>MIDI velocity</h2>
+        </div>
+        <div id="instruments"></div>
+        <div class="latency">
+          <svg><use href="#clock" /></svg>Processing <b id="processing">— ms</b><i></i>Device est.
+          <b id="device">— ms</b>
+        </div>
+      </section>
+    </main>
+    <nav>
+      <div class="tracking">
+        <svg><use href="#cross" /></svg
+        ><label
+          >Tracking
+          <select id="mode" aria-label="Tracking mode">
+            <option value="tape">Color markers</option>
+            <option value="pose">MediaPipe pose</option>
+          </select></label
+        >
+      </div>
+      <span id="status" role="status">Ready for demo or live input</span>
+      <div class="tools">
+        <button data-tab="settings">
+          <svg><use href="#tune" /></svg>Setup
+        </button>
+        <button data-tab="debug">
+          <svg><use href="#signal" /></svg>Debug
+        </button>
+        <button data-tab="stats">
+          <svg><use href="#chart" /></svg>Practice
+        </button>
+      </div>
+    </nav>
+    <section class="drawer" id="settings" hidden>
+      <h2>Live setup</h2>
+      <p>
+        Wear headphones to prevent speaker feedback. Frame the couch and both feet, then start live and
+        calibrate the map. Aim the camera slightly downward.
+      </p>
+      <p id="tapeHelp">
+        Use bright tape on each tip and toe. Avoid similar colors in the background. <span id="colors"></span>
+      </p>
+      <p id="poseHelp" hidden>
+        Keep hands, elbows and shoes in view. Align the tip estimates by adjusting reach. Inference needs a
+        clear side view of each stroke.
+      </p>
+      <div class="ranges">
+        <label
+          >Mic sensitivity <output></output
+          ><input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"
+        /></label>
+        <label
+          >Video offset <output></output
+          ><input id="offset" type="range" min="-80" max="80" step="5" value="0"
+        /></label>
+        <label
+          >Stick reach <output></output
+          ><input id="reach" type="range" min="0" max="0.4" step=".01" value=".14"
+        /></label>
+      </div>
+      <p>
+        Positive offsets allow later video frames. Negative offsets favor earlier frames. Pose reach is a
+        fraction of the image. Demo always uses tape and default settings.
+      </p>
+    </section>
+    <section class="drawer" id="debug" hidden>
+      <h2>
+        Mic envelope <span> / </span> <em>Adaptive threshold</em> <span> / </span> <strong>Onsets</strong>
+      </h2>
+      <canvas id="scope" width="1440" height="148"></canvas>
+      <p id="reason">No onsets yet</p>
+      <p>
+        Processing measures audio onset to scheduling, including any wait for video. Device estimate sums
+        available browser audio latency values. Neither measures the complete physical round trip.
+      </p>
+    </section>
+    <section class="drawer" id="stats" hidden>
+      <h2>Rhythm practice</h2>
+      <p id="variation"></p>
+      <div id="counts"></div>
+    </section>
+    <footer>
+      <span
+        >Inspired by
+        <a
+          href="https://x.com/javpixel_art/status/2138019181140320747"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Jav @javpixel_art ↗</a
+        ></span
+      ><span>Local processing · No uploads</span>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "errors": [],
+  "browser": "161.0.8219.4",
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "touch": false,
+    "scrollWidth": 1440,
+    "calibration": "zone + vertex drag, redraw, remap, reload and reset/cancel passed",
+    "demo": {
+      "durationMs": 10904,
+      "decodedFrames": 327,
+      "onsets": 66,
+      "hits": 64,
+      "matchedInOrder": true,
+      "perZone": {
+        "left": 14,
+        "right": 12,
+        "snare": 10,
+        "rack": 4,
+        "floor": 4,
+        "hat": 8,
+        "ride": 7,
+        "crash1": 3,
+        "crash2": 2
+      },
+      "maxOnsetErrorMs": 1.000000000001819,
+      "rejectedNoise": [
+        {
+          "t": 249.99999999999997,
+          "reason": "no credible downstroke"
+        },
+        {
+          "t": 10004,
+          "reason": "no credible downstroke"
+        }
+      ],
+      "scheduled": 64,
+      "velocityLayers": [
+        0,
+        1,
+        2
+      ],
+      "postLimiterPeak": 0.7245568037033081,
+      "processingMedianMs": 10.000000000000455,
+      "processingMaxMs": 26.66666666666697,
+      "browserLatencyEstimateMs": 21.333333333333332,
+      "mediaRequests": 0,
+      "stopAndRestart": true,
+      "savedZonesPreserved": true
+    }
+  },
+  "chromiumFakeMedia": {
+    "tape": {
+      "frames": 8,
+      "releasedBothTracks": true
+    },
+    "pose": {
+      "frames": 8,
+      "releasedBothTracks": true
+    },
+    "denialHandled": true,
+    "poseLoadFailureReleasedTracks": true,
+    "lateGrantReleasedTracks": true
+  },
+  "generatedLiveStream": {
+    "onsets": 6,
+    "snareHits": 6,
+    "rackSounds": 6,
+    "postLimiterPeak": 0.6806280016899109,
+    "rejections": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touch": true,
+    "scrollWidth": 390,
+    "calibration": "zone + vertex drag, redraw, remap, reload and reset/cancel passed",
+    "demo": {
+      "durationMs": 10904,
+      "decodedFrames": 327,
+      "onsets": 66,
+      "hits": 64,
+      "matchedInOrder": true,
+      "perZone": {
+        "left": 14,
+        "right": 12,
+        "snare": 10,
+        "rack": 4,
+        "floor": 4,
+        "hat": 8,
+        "ride": 7,
+        "crash1": 3,
+        "crash2": 2
+      },
+      "maxOnsetErrorMs": 1,
+      "rejectedNoise": [
+        {
+          "t": 250,
+          "reason": "no credible downstroke"
+        },
+        {
+          "t": 10004,
+          "reason": "no credible downstroke"
+        }
+      ],
+      "scheduled": 64,
+      "velocityLayers": [
+        0,
+        1,
+        2
+      ],
+      "postLimiterPeak": 0.7251467108726501,
+      "processingMedianMs": 12,
+      "processingMaxMs": 58,
+      "browserLatencyEstimateMs": 21.333333333333332,
+      "mediaRequests": 0,
+      "stopAndRestart": true,
+      "savedZonesPreserved": true
+    }
+  }
+}
